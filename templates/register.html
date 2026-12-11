@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center my-4">
+    <div class="col-md-5 col-lg-4">
+        <div class="card p-4 shadow-sm">
+            <div class="text-center mb-3">
+                <div class="fs-1">📚</div>
+                <h3 class="mb-1">Create an Account</h3>
+                <p class="text-muted small">Join The Bookworm Café community</p>
+            </div>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Username</label>
+                    <input type="text" name="username" class="form-control" minlength="3" placeholder="At least 3 characters" autofocus required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Password</label>
+                    <div class="input-group">
+                        <input type="password" name="password" id="regPassword" class="form-control" minlength="4" placeholder="At least 4 characters" required>
+                        <button class="btn btn-outline-secondary" type="button" onclick="toggleRegPassword()">👁️</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-coffee w-100 py-2 fw-semibold">Sign Up</button>
+            </form>
+            <p class="text-center mt-3 mb-0 small text-muted">
+                Already have an account? <a href="{{ url_for('login') }}" class="text-decoration-none fw-semibold">Log in</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleRegPassword() {
+    const pwd = document.getElementById('regPassword');
+    pwd.type = pwd.type === 'password' ? 'text' : 'password';
+}
+</script>
+{% endblock %}

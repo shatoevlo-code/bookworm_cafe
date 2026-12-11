@@ -1,0 +1,260 @@
+```html
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="admin-heading mb-4">
+    <span class="admin-eyebrow">THE BOOKWORM CAFÉ</span>
+    <h2>Manager's Office</h2>
+    <p>Manage your café, library and customer orders.</p>
+</div>
+
+<div class="row g-4 mb-5 admin-page">
+
+    <!-- Форма добавления товара -->
+    <div class="col-lg-4">
+        <div class="card p-4 admin-panel admin-add-panel">
+            <div class="admin-section-heading">
+                <span class="admin-section-number">01</span>
+                <h4>Add New Item</h4>
+            </div>
+            <p class="admin-description">Introduce something new to our collection.</p>
+
+            <form action="{{ url_for('admin_add_product') }}"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <div class="mb-3">
+                    <label class="form-label">Title</label>
+                    <input type="text" name="title"
+                           class="form-control"
+                           placeholder="e.g. Matcha Latte" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Category</label>
+                    <select name="category" class="form-select" required>
+                        <option value="Drinks">☕ Drinks</option>
+                        <option value="Desserts">🍰 Desserts</option>
+                        <option value="Books">📚 Books</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Price ($)</label>
+                    <input type="number" step="0.01" min="0.1"
+                           name="price" class="form-control"
+                           placeholder="4.50" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea name="description"
+                              class="form-control"
+                              rows="2"
+                              placeholder="Short description..."
+                              required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Product Image</label>
+                    <input type="file"
+                           name="image"
+                           class="form-control"
+                           accept=".jpg,.jpeg,.png,.gif,.webp">
+                    <div class="form-text">
+                        PNG, JPG, JPEG, GIF, WEBP. Maximum size: 5 MB.
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-coffee w-100 admin-submit-button">
+                    Add to Catalog
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Управление заказами -->
+    <div class="col-lg-8">
+        <div class="card p-4 mb-4 admin-panel">
+            <div class="admin-section-heading">
+                <span class="admin-section-number">02</span>
+                <h4>Customer Orders</h4>
+            </div>
+            <p class="admin-description">Keep track of every visit and purchase.</p>
+
+            {% if orders %}
+            <div class="table-responsive">
+                <table class="table table-sm align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Format / Table</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td>{{ order.id }}</td>
+
+                            <td class="fw-semibold">
+                                {{ order.customer.username }}
+                            </td>
+
+                            <td class="small">
+                                {{ order.items_summary }}
+                            </td>
+
+                            <td>
+                                {% if order.order_type == 'Takeaway' %}
+                                    <span class="badge bg-info text-dark">
+                                        🛍️ Takeaway
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-primary">
+                                        📖 In Café
+                                    </span>
+                                    <div class="small text-muted">
+                                        {{ order.table_number }}
+                                    </div>
+                                {% endif %}
+                            </td>
+
+                            <td class="fw-bold">
+                                ${{ "%.2f"|format(order.total_price) }}
+                            </td>
+
+                            <td>
+                                <form
+                                    action="{{ url_for('admin_update_order', order_id=order.id) }}"
+                                    method="POST"
+                                    class="d-flex gap-1">
+
+                                    <select name="status"
+                                            class="form-select form-select-sm admin-input admin-status-select"
+                                            style="width: 120px;">
+
+                                        <option value="Processing"
+                                            {% if order.status == 'Processing' %}selected{% endif %}>
+                                            Processing
+                                        </option>
+
+                                        <option value="Preparing"
+                                            {% if order.status == 'Preparing' %}selected{% endif %}>
+                                            Preparing
+                                        </option>
+
+                                        <option value="Ready"
+                                            {% if order.status == 'Ready' %}selected{% endif %}>
+                                            Ready
+                                        </option>
+
+                                        <option value="Completed"
+                                            {% if order.status == 'Completed' %}selected{% endif %}>
+                                            Completed
+                                        </option>
+
+                                        <option value="Cancelled"
+                                            {% if order.status == 'Cancelled' %}selected{% endif %}>
+                                            Cancelled
+                                        </option>
+                                    </select>
+
+                                    <button type="submit"
+                                           class="btn btn-sm admin-update-button">
+                                        ✓
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% else %}
+                <p class="text-muted mb-0">No orders yet.</p>
+            {% endif %}
+        </div>
+
+        <!-- Список товаров -->
+                    <div class="admin-section-heading">
+                <span class="admin-section-number">03</span>
+                <h4>Current Catalog</h4>
+                <span class="admin-count">{{ products|length }} items</span>
+            </div>
+            <p class="admin-description">Everything currently available in our café and library.</p>
+            <h4 class="mb-3">
+                📦 Current Catalog ({{ products|length }})
+            </h4>
+
+            <div class="table-responsive">
+                <table class="table table-sm align-middle admin-table">
+                    <thead>
+                        <tr>
+                            <th>Photo</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for p in products %}
+                        <tr>
+                            <td>
+                                {% if p.image_file %}
+                                    <img
+                                        src="{{ url_for('static', filename=p.image_file) }}"
+                                        alt="{{ p.title }}"
+                                        width="45"
+                                        height="45"
+                                        style="object-fit: cover; border-radius: 6px;"
+                                    >
+                                {% else %}
+                                    <span class="text-muted small">
+                                        No img
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td class="fw-semibold">
+                                {{ p.title }}
+                            </td>
+
+                            <td>
+                                <span class="badge bg-secondary">
+                                    {{ p.category }}
+                                </span>
+                            </td>
+
+                            <td>
+                                ${{ "%.2f"|format(p.price) }}
+                            </td>
+
+                            <td class="text-end">
+                                <form
+                                    action="{{ url_for('admin_delete_product', product_id=p.id) }}"
+                                    method="POST">
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-danger">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+```

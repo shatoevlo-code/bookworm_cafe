@@ -1,0 +1,1810 @@
+
+/* ==========================================
+   THE BOOKWORM CAFE — DARK ACADEMIA HOMEPAGE
+   ========================================== */
+
+:root {
+    --da-bg: #202820;
+    --da-surface: #2b3029;
+    --da-card: #30352d;
+    --da-gold: #c2a574;
+    --da-text: #e8e1d2;
+    --da-muted: #b6b09f;
+    --da-border: rgba(210, 192, 154, 0.2);
+    --da-serif: Georgia, "Times New Roman", serif;
+}
+
+/* Общий фон */
+
+body {
+    background: var(--da-bg);
+    color: var(--da-text);
+}
+
+.site-header,
+.navbar {
+    background: var(--da-bg);
+    border-color: var(--da-border);
+}
+
+.navbar {
+    margin-bottom: 0;
+}
+
+.navbar-brand,
+.nav-link {
+    color: var(--da-text);
+}
+
+.nav-link:hover {
+    color: var(--da-gold);
+}
+
+.main-content {
+    padding-top: 38px;
+    padding-bottom: 65px;
+}
+
+/* Главный экран */
+
+.home-hero {
+    position: relative;
+    min-height: 490px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 75px 8%;
+    background:
+        radial-gradient(ellipse at 80% 20%,
+            rgba(142, 116, 72, .16), transparent 42%),
+        linear-gradient(125deg, #30372e, #252b25 65%, #302b25);
+    border: 1px solid var(--da-border);
+}
+
+.home-hero-content {
+    max-width: 760px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.home-eyebrow {
+    display: block;
+    color: var(--da-gold);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .22em;
+    line-height: 1.6;
+}
+
+.home-hero h1 {
+    margin: 28px 0 20px;
+    color: var(--da-text);
+    font-family: var(--da-serif);
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -.045em;
+}
+
+.home-hero h1 em {
+    color: var(--da-gold);
+    font-weight: 400;
+}
+
+.home-hero-content > p {
+    max-width: 480px;
+    margin: 0 auto;
+    color: var(--da-muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.home-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 13px;
+    margin-top: 32px;
+}
+
+.home-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 23px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    transition: .25s ease;
+}
+
+.home-button-gold {
+    color: #24271f;
+    background: var(--da-gold);
+    border: 1px solid var(--da-gold);
+}
+
+.home-button-gold:hover {
+    background: #d3b989;
+    color: #24271f;
+    transform: translateY(-2px);
+}
+
+.home-button-outline {
+    color: var(--da-text);
+    border: 1px solid var(--da-border);
+    background: transparent;
+}
+
+.home-button-outline:hover {
+    color: var(--da-gold);
+    border-color: var(--da-gold);
+}
+
+.home-hero-note {
+    margin-top: 44px;
+    color: #918c7d;
+    font-size: 9px;
+    letter-spacing: .2em;
+}
+
+.home-hero-decoration {
+    position: absolute;
+    right: 6%;
+    bottom: 12%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(194, 165, 116, .35);
+    pointer-events: none;
+}
+
+.decoration-star {
+    font-size: 52px;
+}
+
+.decoration-text {
+    font-family: var(--da-serif);
+    font-size: 10px;
+    line-height: 1.8;
+    letter-spacing: .16em;
+}
+
+/* Вступление */
+
+.home-intro {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 35px;
+    padding: 78px 0 32px;
+    border-bottom: 1px solid var(--da-border);
+}
+
+.home-intro h2,
+.home-section-heading h2 {
+    margin-top: 12px;
+    color: var(--da-text);
+    font-family: var(--da-serif);
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.home-intro > p {
+    max-width: 390px;
+    margin: 0;
+    color: var(--da-muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* Два главных направления */
+
+.home-worlds {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.home-world-card {
+    position: relative;
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 25px 28px;
+    overflow: hidden;
+    text-decoration: none !important;
+    border: 1px solid var(--da-border);
+    transition: border-color .3s ease, transform .3s ease;
+}
+
+.home-world-card:hover {
+    border-color: var(--da-gold);
+    transform: translateY(-4px);
+}
+
+.home-library {
+    background:
+        radial-gradient(ellipse at 85% 75%,
+            rgba(112, 93, 59, .25), transparent 55%),
+        #30372e;
+}
+
+.home-cafe {
+    background:
+        radial-gradient(ellipse at 85% 75%,
+            rgba(120, 63, 66, .25), transparent 55%),
+        #302e29;
+}
+
+.home-world-top {
+    display: flex;
+    justify-content: space-between;
+    color: var(--da-gold);
+    font-size: 10px;
+    letter-spacing: .16em;
+}
+
+.home-world-top span:last-child {
+    font-size: 22px;
+}
+
+.home-world-content {
+    max-width: 340px;
+    position: relative;
+    z-index: 1;
+}
+
+.home-world-kicker {
+    color: var(--da-gold);
+    font-size: 9px;
+    letter-spacing: .18em;
+}
+
+.home-world-content h3 {
+    margin: 15px 0;
+    color: var(--da-text);
+    font-family: var(--da-serif);
+    font-size: clamp(38px, 4vw, 53px);
+    font-weight: 400;
+    line-height: 1.02;
+}
+
+.home-world-content p {
+    max-width: 300px;
+    margin-bottom: 25px;
+    color: var(--da-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.home-world-link {
+    color: var(--da-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+/* Каталог */
+
+.home-catalog {
+    padding-top: 85px;
+}
+
+.home-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.home-section-heading h2 {
+    margin-bottom: 0;
+}
+
+.home-section-caption {
+    color: var(--da-muted);
+    font-size: 9px;
+    letter-spacing: .16em;
+}
+
+.home-search {
+    display: flex;
+    width: 100%;
+    max-width: 520px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--da-border);
+}
+
+.home-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 5px;
+    color: var(--da-text);
+    background: transparent;
+    border: 0;
+    outline: none;
+    font: inherit;
+    font-size: 12px;
+}
+
+.home-search input::placeholder {
+    color: #918c7d;
+}
+
+.home-search button {
+    padding: 0 15px;
+    color: var(--da-gold);
+    background: transparent;
+    border: 0;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    cursor: pointer;
+}
+
+.home-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-bottom: 28px;
+}
+
+.home-filters a {
+    padding-bottom: 7px;
+    color: var(--da-muted);
+    border-bottom: 1px solid transparent;
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.home-filters a:hover,
+.home-filters a.active {
+    color: var(--da-gold);
+    border-color: var(--da-gold);
+}
+
+/* Карточки товаров */
+
+.home-product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.home-product-card {
+    min-width: 0;
+    overflow: hidden;
+    background: var(--da-card);
+    border: 1px solid var(--da-border);
+    transition: transform .3s ease, border-color .3s ease;
+}
+
+.home-product-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(194, 165, 116, .55);
+}
+
+.home-product-image {
+    width: 100%;
+    height: 245px;
+    overflow: hidden;
+    background: #37372e;
+}
+
+.home-product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.home-product-card:hover .home-product-image img {
+    transform: scale(1.04);
+}
+
+.home-product-placeholder {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    color: var(--da-gold);
+    font-family: var(--da-serif);
+    font-size: 55px;
+}
+
+.home-product-info {
+    padding: 20px;
+}
+
+.home-product-category {
+    color: var(--da-gold);
+    font-size: 9px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.home-product-info h3 {
+    margin: 10px 0;
+    color: var(--da-text);
+    font-family: var(--da-serif);
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.home-product-info > p {
+    min-height: 42px;
+    margin-bottom: 20px;
+    color: var(--da-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.home-product-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid var(--da-border);
+}
+
+.home-product-price {
+    color: var(--da-gold);
+    font-family: var(--da-serif);
+    font-size: 19px;
+}
+
+.home-add-button {
+    padding: 9px 12px;
+    color: var(--da-text);
+    background: transparent;
+    border: 1px solid var(--da-border);
+    font-size: 9px;
+    letter-spacing: .07em;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.home-add-button:hover {
+    color: #24271f;
+    background: var(--da-gold);
+    border-color: var(--da-gold);
+}
+
+.home-empty {
+    padding: 55px 20px;
+    text-align: center;
+    border: 1px solid var(--da-border);
+    background: var(--da-surface);
+}
+
+.home-empty > span {
+    color: var(--da-gold);
+    font-size: 30px;
+}
+
+.home-empty h3 {
+    margin: 15px 0 8px;
+    font-family: var(--da-serif);
+    font-size: 26px;
+    font-weight: 400;
+}
+
+.home-empty p {
+    color: var(--da-muted);
+    font-size: 12px;
+}
+
+.home-empty a {
+    color: var(--da-gold);
+    font-size: 11px;
+}
+
+/* Подвал */
+
+.site-footer {
+    background: #191f1a;
+    border-top: 1px solid var(--da-border);
+}
+
+/* Адаптация */
+
+@media (max-width: 800px) {
+    .home-hero {
+        min-height: 430px;
+        padding: 65px 25px;
+    }
+
+    .home-hero-decoration {
+        display: none;
+    }
+
+    .home-worlds {
+        grid-template-columns: 1fr;
+    }
+
+    .home-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 520px) {
+    .main-content {
+        padding-top: 20px;
+    }
+
+    .home-hero {
+        min-height: 400px;
+        padding: 48px 18px;
+    }
+
+    .home-hero h1 {
+        font-size: 43px;
+    }
+
+    .home-hero-actions {
+        flex-direction: column;
+    }
+
+    .home-button {
+        width: 100%;
+    }
+
+    .home-world-card {
+        min-height: 340px;
+    }
+
+    .home-product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .home-product-image {
+        height: 260px;
+    }
+}
+
+/* ==========================================
+   DARK ACADEMIA — GLOBAL HEADER & FOOTER
+   Этап 1. Общая навигация
+   ========================================== */
+
+/* Общая ширина содержимого */
+
+.container {
+    width: min(1180px, calc(100% - 48px));
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Шапка */
+
+.site-header {
+    position: relative;
+    z-index: 20;
+    background: #1b221c;
+    border-bottom: 1px solid var(--da-border);
+}
+
+.navbar {
+    margin: 0;
+    padding: 19px 0;
+    background: transparent;
+    border: 0;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+/* Логотип */
+
+.navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--da-text);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar-brand:hover {
+    color: var(--da-gold);
+    text-decoration: none;
+}
+
+.brand-icon {
+    color: var(--da-gold);
+    font-size: 27px;
+    line-height: 1;
+}
+
+.brand-name {
+    font-family: var(--da-serif);
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: -.5px;
+}
+
+.brand-name span {
+    color: var(--da-gold);
+}
+
+/* Навигационные ссылки */
+
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 29px;
+}
+
+.nav-link {
+    padding: 7px 0;
+    color: var(--da-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color .25s ease;
+}
+
+.nav-link:hover {
+    color: var(--da-gold);
+    text-decoration: none;
+}
+
+/* Регистрация */
+
+.nav-link.nav-register {
+    color: var(--da-gold);
+}
+
+.nav-link.nav-register:hover {
+    color: var(--da-text);
+}
+
+/* Корзина */
+
+.cart-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 0 8px 17px;
+    color: var(--da-gold);
+    border-left: 1px solid var(--da-border);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color .25s ease;
+}
+
+.cart-link:hover {
+    color: var(--da-text);
+    text-decoration: none;
+}
+
+.cart-icon {
+    font-size: 17px;
+}
+
+.cart-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    color: #202820;
+    background: var(--da-gold);
+    border-radius: 50%;
+    font-size: 10px;
+}
+
+/* Подвал */
+
+.site-footer {
+    margin-top: 55px;
+    padding: 42px 0 22px;
+    background: #191f1a;
+    border-top: 1px solid var(--da-border);
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 35px;
+    padding-bottom: 32px;
+}
+
+.footer-brand {
+    color: var(--da-text);
+    font-family: var(--da-serif);
+    font-size: 25px;
+}
+
+.footer-brand span {
+    color: var(--da-gold);
+}
+
+.footer-description {
+    margin-top: 9px;
+    color: var(--da-muted);
+    font-size: 12px;
+}
+
+.footer-note {
+    text-align: right;
+}
+
+.footer-label {
+    color: var(--da-gold);
+    font-size: 9px;
+    letter-spacing: .18em;
+}
+
+.footer-note p {
+    margin-top: 9px;
+    color: var(--da-muted);
+    font-family: var(--da-serif);
+    font-size: 17px;
+    font-style: italic;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--da-border);
+    color: #918c7d;
+    font-size: 10px;
+    letter-spacing: .06em;
+}
+
+/* Мобильная версия */
+
+@media (max-width: 700px) {
+    .container {
+        width: min(100% - 32px, 1180px);
+    }
+
+    .nav-container {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .navbar-nav {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+
+    .brand-name {
+        font-size: 21px;
+    }
+
+    .cart-link {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .footer-top,
+    .footer-bottom {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .footer-note {
+        text-align: left;
+    }
+}
+
+/* =========================================
+   CART PAGE — DARK ACADEMIA
+========================================= */
+
+.cart-page {
+    color: var(--da-text);
+}
+
+.cart-page .cart-panel {
+    background: var(--da-surface);
+    border: 1px solid var(--da-border);
+    border-radius: 16px;
+    color: var(--da-text);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18) !important;
+}
+
+.cart-page h3,
+.cart-page h4 {
+    color: var(--da-gold);
+    font-family: var(--da-serif);
+    letter-spacing: 0.3px;
+}
+
+.cart-page .btn-outline-secondary {
+    color: var(--da-muted);
+    border-color: var(--da-border);
+}
+
+.cart-page .btn-outline-secondary:hover {
+    color: var(--da-bg);
+    background: var(--da-gold);
+    border-color: var(--da-gold);
+}
+
+/* Cart table */
+
+.cart-page .cart-table {
+    color: var(--da-text);
+    margin-bottom: 0;
+    border-color: var(--da-border);
+}
+
+.cart-page .cart-table-head th {
+    background: rgba(194, 165, 116, 0.09);
+    color: var(--da-gold);
+    border-bottom: 1px solid var(--da-border);
+    font-family: var(--da-serif);
+    font-weight: 500;
+    padding: 14px 12px;
+}
+
+.cart-page .cart-table td {
+    background: transparent;
+    color: var(--da-text);
+    border-color: var(--da-border);
+    padding: 16px 12px;
+    vertical-align: middle;
+}
+
+.cart-page .cart-table tbody tr:hover td {
+    background: rgba(194, 165, 116, 0.035);
+}
+
+.cart-page .cart-table .fw-bold {
+    color: var(--da-text);
+}
+
+.cart-page .cart-table .badge {
+    background: rgba(194, 165, 116, 0.15) !important;
+    color: var(--da-gold) !important;
+    font-weight: 500;
+}
+
+/* Product images */
+
+.cart-page .cart-table img {
+    border: 1px solid var(--da-border);
+    border-radius: 8px;
+}
+
+/* Quantity controls */
+
+.cart-page .cart-table .btn-sm {
+    min-width: 30px;
+    border-radius: 6px;
+}
+
+.cart-page .cart-table .px-2 {
+    color: var(--da-gold);
+    min-width: 28px;
+    text-align: center;
+}
+
+/* Remove button */
+
+.cart-page .btn-outline-danger {
+    color: #c58b80;
+    border-color: rgba(197, 139, 128, 0.4);
+}
+
+.cart-page .btn-outline-danger:hover {
+    color: #fff;
+    background: #8f4943;
+    border-color: #8f4943;
+}
+
+/* Order options */
+
+.cart-page .cart-options {
+    height: fit-content;
+}
+
+.cart-page .cart-option {
+    background: rgba(255, 255, 255, 0.025);
+    border-color: var(--da-border) !important;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.cart-page .cart-option:hover {
+    background: rgba(194, 165, 116, 0.07);
+}
+
+.cart-page .cart-option.border-dark {
+    border-color: var(--da-gold) !important;
+}
+
+.cart-page .form-label,
+.cart-page .form-check-label {
+    color: var(--da-text);
+}
+
+.cart-page .text-muted {
+    color: var(--da-muted) !important;
+}
+
+.cart-page .form-check-input {
+    background-color: var(--da-bg);
+    border-color: var(--da-muted);
+}
+
+.cart-page .form-check-input:checked {
+    background-color: var(--da-gold);
+    border-color: var(--da-gold);
+}
+
+/* Table selection */
+
+.cart-page .cart-select {
+    background-color: var(--da-bg);
+    color: var(--da-text);
+    border: 1px solid var(--da-border);
+}
+
+.cart-page .cart-select:focus {
+    border-color: var(--da-gold);
+    box-shadow: 0 0 0 0.2rem rgba(194, 165, 116, 0.15);
+}
+
+/* Total */
+
+.cart-page .border-top {
+    border-color: var(--da-border) !important;
+}
+
+.cart-page .fs-5 {
+    color: var(--da-muted);
+}
+
+.cart-page .fs-4 {
+    color: var(--da-gold) !important;
+}
+
+/* Main action button */
+
+.cart-page .btn-coffee {
+    background: var(--da-gold);
+    color: #202820;
+    border: 1px solid var(--da-gold);
+    transition: all 0.25s ease;
+}
+
+.cart-page .btn-coffee:hover {
+    background: transparent;
+    color: var(--da-gold);
+}
+
+/* Empty cart */
+
+.cart-page .text-center.py-4 {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+}
+
+.cart-page .text-center.py-4 .fs-1 {
+    color: var(--da-gold);
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .cart-page .cart-panel {
+        padding: 1.25rem !important;
+    }
+
+    .cart-page .cart-table {
+        min-width: 650px;
+    }
+
+    .cart-page h3 {
+        font-size: 1.35rem;
+    }
+}
+
+/* =========================================
+   PROFILE PAGE — DARK ACADEMIA
+========================================= */
+
+.profile-panel {
+    background: var(--da-surface);
+    color: var(--da-text);
+    border: 1px solid var(--da-border);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+.profile-panel h3,
+.profile-panel h5 {
+    color: var(--da-gold);
+    font-family: var(--da-serif);
+}
+
+.profile-panel .text-muted {
+    color: var(--da-muted) !important;
+}
+
+.profile-header {
+    border-color: var(--da-border) !important;
+}
+
+.profile-header .badge {
+    font-size: 0.8rem !important;
+    font-weight: 500;
+    padding: 10px 14px !important;
+    border: 1px solid var(--da-border);
+}
+
+.profile-header .bg-secondary {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: var(--da-text);
+}
+
+.profile-header .bg-success {
+    background: rgba(194, 165, 116, 0.15) !important;
+    color: var(--da-gold) !important;
+}
+
+/* Section headings */
+
+.profile-panel .home-eyebrow {
+    color: var(--da-gold);
+    letter-spacing: 2px;
+}
+
+.profile-panel section h3 {
+    margin-top: 5px;
+}
+
+/* Borrowed books */
+
+.rental-card {
+    background: var(--da-card);
+    color: var(--da-text);
+    border-color: var(--da-border) !important;
+    border-radius: 13px;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.rental-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(194, 165, 116, 0.55) !important;
+}
+
+.rental-card img {
+    border: 1px solid var(--da-border);
+}
+
+.rental-card h5 {
+    font-family: var(--da-serif);
+    color: var(--da-gold);
+}
+
+.rental-card p {
+    color: var(--da-muted);
+}
+
+.rental-card strong {
+    color: var(--da-text);
+}
+
+.rental-card .bg-light {
+    background: var(--da-surface) !important;
+    color: var(--da-gold);
+}
+
+/* Rental status badges */
+
+.profile-panel .badge.bg-success {
+    background: rgba(105, 145, 105, 0.17) !important;
+    color: #a8c4a0 !important;
+}
+
+.profile-panel .badge.bg-danger {
+    background: rgba(160, 75, 65, 0.18) !important;
+    color: #d99a8f !important;
+}
+
+.profile-panel .badge.bg-secondary {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: var(--da-muted) !important;
+}
+
+/* Return button */
+
+.rental-card .home-add-button {
+    background: transparent;
+    color: var(--da-gold);
+    border: 1px solid var(--da-gold);
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    transition: all 0.2s ease;
+}
+
+.rental-card .home-add-button:hover {
+    background: var(--da-gold);
+    color: var(--da-bg);
+}
+
+/* Order history */
+
+.order-history {
+    margin-top: 10px;
+}
+
+.profile-orders-table {
+    color: var(--da-text);
+    border-color: var(--da-border);
+}
+
+.profile-orders-table thead th {
+    background: rgba(194, 165, 116, 0.09);
+    color: var(--da-gold);
+    border-color: var(--da-border);
+    font-family: var(--da-serif);
+    font-weight: 500;
+    padding: 14px 12px;
+    white-space: nowrap;
+}
+
+.profile-orders-table tbody td {
+    background: transparent;
+    color: var(--da-text);
+    border-color: var(--da-border);
+    padding: 14px 12px;
+    vertical-align: middle;
+}
+
+.profile-orders-table tbody tr:hover td {
+    background: rgba(194, 165, 116, 0.045);
+}
+
+.profile-orders-table .text-muted {
+    color: var(--da-muted) !important;
+}
+
+/* Order type badges */
+
+.profile-orders-table .bg-info {
+    background: rgba(115, 153, 161, 0.16) !important;
+    color: #a9cbd0 !important;
+}
+
+.profile-orders-table .bg-primary {
+    background: rgba(194, 165, 116, 0.15) !important;
+    color: var(--da-gold) !important;
+}
+
+/* Order statuses */
+
+.profile-orders-table .bg-success {
+    background: rgba(105, 145, 105, 0.17) !important;
+    color: #a8c4a0 !important;
+}
+
+.profile-orders-table .bg-danger {
+    background: rgba(160, 75, 65, 0.18) !important;
+    color: #d99a8f !important;
+}
+
+.profile-orders-table .bg-warning {
+    background: rgba(194, 165, 116, 0.15) !important;
+    color: var(--da-gold) !important;
+}
+
+/* Empty states */
+
+.profile-panel .text-center.border {
+    border-color: var(--da-border) !important;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.profile-panel .text-center h5 {
+    color: var(--da-gold);
+}
+
+/* Divider */
+
+.profile-panel hr {
+    border-color: var(--da-border);
+    opacity: 1;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .profile-panel {
+        padding: 1.25rem !important;
+    }
+
+    .profile-orders-table {
+        min-width: 750px;
+    }
+
+    .profile-header {
+        align-items: flex-start !important;
+    }
+}
+
+/* =========================================
+   DARK ACADEMIA — NEW SITE HEADER
+========================================= */
+
+.site-header {
+    position: relative;
+    z-index: 1000;
+    width: 100%;
+    background: #19221b;
+    border-bottom: 1px solid rgba(194, 165, 116, 0.28);
+    box-shadow: 0 5px 22px rgba(0, 0, 0, 0.16);
+}
+
+.site-nav {
+    width: 100%;
+}
+
+.site-nav-inner {
+    width: min(1240px, calc(100% - 64px));
+    min-height: 88px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+/* Brand */
+
+.site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    color: #e8e1d2;
+    text-decoration: none;
+    transition: opacity 0.25s ease;
+}
+
+.site-brand:hover {
+    color: #fff2d8;
+    opacity: 0.9;
+}
+
+.site-brand .brand-icon {
+    color: #c2a574;
+    font-size: 27px;
+    line-height: 1;
+}
+
+.site-brand .brand-name {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+}
+
+.site-brand .brand-name span {
+    color: #c2a574;
+    font-style: italic;
+}
+
+/* Navigation */
+
+.site-nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 32px;
+}
+
+.site-nav-link,
+.site-nav-join {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    color: #c8c2b4;
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.25s ease;
+}
+
+.site-nav-link::after,
+.site-nav-join::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 3px;
+    width: 0;
+    height: 1px;
+    background: #c2a574;
+    transition: width 0.25s ease;
+}
+
+.site-nav-link:hover,
+.site-nav-link.is-active,
+.site-nav-join:hover,
+.site-nav-join.is-active {
+    color: #e4c995;
+}
+
+.site-nav-link:hover::after,
+.site-nav-link.is-active::after,
+.site-nav-join:hover::after,
+.site-nav-join.is-active::after {
+    width: 100%;
+}
+
+/* Join Us */
+
+.site-nav-join {
+    color: #c2a574;
+}
+
+/* Shopping bag */
+
+.site-nav-bag {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 0 17px;
+    color: #d8bd8c;
+    border: 1px solid rgba(194, 165, 116, 0.55);
+    border-radius: 3px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.site-nav-bag:hover {
+    background: #c2a574;
+    color: #19221b;
+    border-color: #c2a574;
+}
+
+.bag-arrow {
+    font-size: 15px;
+}
+
+/* Cart count */
+
+.site-nav-bag .cart-count {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: #c2a574;
+    color: #19221b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0;
+    border: 2px solid #19221b;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .site-nav-inner {
+        width: calc(100% - 40px);
+        gap: 20px;
+    }
+
+    .site-brand .brand-name {
+        font-size: 21px;
+    }
+
+    .site-nav-links {
+        gap: 18px;
+    }
+
+    .site-nav-link,
+    .site-nav-join {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+}
+
+@media (max-width: 650px) {
+    .site-nav-inner {
+        flex-direction: column;
+        justify-content: center;
+        gap: 15px;
+        padding: 20px 0;
+    }
+
+    .site-nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px 20px;
+    }
+
+    .site-brand .brand-name {
+        font-size: 23px;
+    }
+}
+.site-brand .brand-logo {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.site-brand {
+    gap: 14px;
+}
+
+/* =========================================
+   ADMIN DASHBOARD — DARK ACADEMIA
+========================================= */
+
+.admin-page {
+    color: var(--da-text);
+}
+
+/* Page heading */
+
+.admin-heading {
+    padding: 28px 0 22px;
+    border-bottom: 1px solid var(--da-border);
+    margin-bottom: 30px !important;
+}
+
+.admin-eyebrow {
+    display: block;
+    color: var(--da-gold);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.admin-heading h2 {
+    color: var(--da-text);
+    font-family: var(--da-serif);
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 500;
+    margin: 0 0 8px;
+}
+
+.admin-heading p {
+    color: var(--da-muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Panels */
+
+.admin-page .admin-panel {
+    height: fit-content;
+    background: var(--da-surface);
+    color: var(--da-text);
+    border: 1px solid var(--da-border);
+    border-radius: 15px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+.admin-page .admin-section-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.admin-section-number {
+    color: var(--da-gold);
+    font-family: var(--da-serif);
+    font-size: 13px;
+    border: 1px solid var(--da-border);
+    padding: 5px 9px;
+    border-radius: 4px;
+}
+
+.admin-section-heading h4 {
+    color: var(--da-gold);
+    font-family: var(--da-serif);
+    font-size: 21px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.admin-description {
+    color: var(--da-muted);
+    font-size: 12px;
+    margin: 0 0 24px;
+    line-height: 1.6;
+}
+
+.admin-count {
+    margin-left: auto;
+    color: var(--da-gold);
+    background: rgba(194, 165, 116, 0.1);
+    border: 1px solid var(--da-border);
+    border-radius: 20px;
+    padding: 5px 11px;
+    font-size: 11px;
+}
+
+/* Form fields */
+
+.admin-page .form-label {
+    color: var(--da-text);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.admin-page .admin-input {
+    background-color: var(--da-bg);
+    color: var(--da-text);
+    border: 1px solid var(--da-border);
+    border-radius: 7px;
+    padding: 10px 12px;
+    font-size: 13px;
+}
+
+.admin-page .admin-input::placeholder {
+    color: #858577;
+}
+
+.admin-page .admin-input:focus {
+    background-color: var(--da-bg);
+    color: var(--da-text);
+    border-color: var(--da-gold);
+    box-shadow: 0 0 0 3px rgba(194, 165, 116, 0.12);
+}
+
+.admin-page .admin-select option {
+    background: var(--da-bg);
+    color: var(--da-text);
+}
+
+.admin-page textarea.admin-input {
+    resize: vertical;
+}
+
+.admin-page input[type="file"].admin-input {
+    padding: 7px;
+}
+
+.admin-page input[type="file"]::file-selector-button {
+    background: rgba(194, 165, 116, 0.15);
+    color: var(--da-gold);
+    border: 1px solid var(--da-border);
+    border-radius: 5px;
+    padding: 6px 10px;
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+.admin-page .form-text {
+    color: var(--da-muted);
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* Add item button */
+
+.admin-page .admin-submit-button {
+    background: var(--da-gold);
+    color: var(--da-bg);
+    border: 1px solid var(--da-gold);
+    border-radius: 7px;
+    padding: 11px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+}
+
+.admin-page .admin-submit-button:hover {
+    background: transparent;
+    color: var(--da-gold);
+}
+
+/* Tables */
+
+.admin-page .admin-table {
+    color: var(--da-text);
+    border-color: var(--da-border);
+    margin-bottom: 0;
+}
+
+.admin-page .admin-table thead th {
+    background: rgba(194, 165, 116, 0.08);
+    color: var(--da-gold);
+    border-color: var(--da-border);
+    padding: 13px 10px;
+    font-family: var(--da-serif);
+    font-weight: 500;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.admin-page .admin-table tbody td {
+    background: transparent;
+    color: var(--da-text);
+    border-color: var(--da-border);
+    padding: 13px 10px;
+    vertical-align: middle;
+    font-size: 12px;
+}
+
+.admin-page .admin-table tbody tr:hover td {
+    background: rgba(194, 165, 116, 0.045);
+}
+
+.admin-page .admin-table .fw-semibold,
+.admin-page .admin-table .fw-bold {
+    color: var(--da-text);
+}
+
+.admin-page .admin-table .text-muted {
+    color: var(--da-muted) !important;
+}
+
+/* Order type badges */
+
+.admin-page .admin-table .bg-info {
+    background: rgba(115, 153, 161, 0.16) !important;
+    color: #a9cbd0 !important;
+}
+
+.admin-page .admin-table .bg-primary {
+    background: rgba(194, 165, 116, 0.15) !important;
+    color: var(--da-gold) !important;
+}
+
+.admin-page .admin-table .bg-secondary {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: var(--da-muted) !important;
+}
+
+/* Status selector */
+
+.admin-page .admin-status-select {
+    min-width: 120px;
+    padding: 6px 25px 6px 8px;
+    font-size: 11px;
+}
+
+/* Update button */
+
+.admin-page .admin-update-button {
+    background: transparent;
+    color: #a8c4a0;
+    border: 1px solid rgba(168, 196, 160, 0.4);
+    border-radius: 6px;
+    min-width: 32px;
+    transition: all 0.2s ease;
+}
+
+.admin-page .admin-update-button:hover {
+    background: #a8c4a0;
+    color: var(--da-bg);
+}
+
+/* Product photos */
+
+.admin-page .admin-table img {
+    width: 52px;
+    height: 62px;
+    object-fit: cover;
+    border: 1px solid var(--da-border);
+    border-radius: 5px;
+}
+
+.admin-page .admin-table .badge {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 6px 9px;
+}
+
+/* Delete button */
+
+.admin-page .btn-outline-danger {
+    color: #d99a8f;
+    border-color: rgba(217, 154, 143, 0.4);
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+.admin-page .btn-outline-danger:hover {
+    background: #8f4943;
+    color: white;
+    border-color: #8f4943;
+}
+
+/* Empty state */
+
+.admin-page .text-muted.mb-0 {
+    color: var(--da-muted) !important;
+    padding: 15px 0;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .admin-heading {
+        padding-top: 18px;
+    }
+
+    .admin-page .admin-panel {
+        padding: 18px !important;
+    }
+
+    .admin-page .admin-table {
+        min-width: 620px;
+    }
+
+    .admin-section-heading h4 {
+        font-size: 19px;
+    }
+}

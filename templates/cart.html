@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row g-4 mb-5 cart-page">
+    <div class="col-lg-8">
+        <div class="card p-4 shadow-sm cart-panel">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="mb-0">🛒 Your Cart</h3>
+                <a href="{{ url_for('index') }}" class="btn btn-sm btn-outline-secondary">← Continue Browsing</a>
+            </div>
+
+            {% if cart_items %}
+            <div class="table-responsive">
+                <table class="table align-middle cart-table">
+                    <thead class="cart-table-head">
+                        <tr>
+                            <th>Item</th>
+                            <th>Price</th>
+                            <th class="text-center">Quantity</th>
+                            <th>Subtotal</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for entry in cart_items %}
+                        <tr>
+                            <td>
+    <div class="d-flex align-items-center gap-3">
+        {% if entry.product.image_file %}
+            {% if entry.product.image_file.startswith('http') %}
+                <img src="{{ entry.product.image_file }}"
+                     alt="{{ entry.product.title }}"
+                     width="50" height="50"
+                     style="object-fit: cover; border-radius: 8px;">
+
+            {% elif entry.product.image_file.startswith('uploads/') %}
+                <img src="{{ url_for('static', filename=entry.product.image_file) }}"
+                     alt="{{ entry.product.title }}"
+                     width="50" height="50"
+                     style="object-fit: cover; border-radius: 8px;">
+
+            {% else %}
+                <img src="{{ url_for('static', filename='uploads/' + entry.product.image_file) }}"
+                     alt="{{ entry.product.title }}"
+                     width="50" height="50"
+                     style="object-fit: cover; border-radius: 8px;">
+            {% endif %}
+        {% else %}
+            <div class="bg-light d-flex align-items-center justify-content-center rounded"
+                 style="width: 50px; height: 50px; font-size: 1.4rem;">
+                {% if entry.product.category == 'Drinks' %}☕{% elif entry.product.category == 'Desserts' %}🍰{% else %}📚{% endif %}
+            </div>
+        {% endif %}
+
+        <div>
+            <div class="fw-bold">{{ entry.product.title }}</div>
+            <span class="badge bg-secondary">{{ entry.product.category }}</span>
+        </div>
+    </div>
+</td>
+                            <td>${{ "%.2f"|format(entry.product.price) }}</td>
+                            <td class="text-center">
+                                <div class="d-inline-flex align-items-center gap-1">
+                                    <form action="{{ url_for('update_cart', product_id=entry.product.id, action='decrease') }}" method="POST">
+                                        <button type="submit" class="btn btn-outline-secondary btn-sm">−</button>
+                                    </form>
+                                    <span class="px-2 fw-bold">{{ entry.quantity }}</span>
+                                    <form action="{{ url_for('update_cart', product_id=entry.product.id, action='increase') }}" method="POST">
+                                        <button type="submit" class="btn btn-outline-secondary btn-sm">+</button>
+                                    </form>
+                                </div>
+                            </td>
+                            <td class="fw-bold">${{ "%.2f"|format(entry.subtotal) }}</td>
+                            <td class="text-end">
+                                <form action="{{ url_for('update_cart', product_id=entry.product.id, action='remove') }}" method="POST">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Remove item">✕</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <div class="text-center py-4">
+                    <div class="fs-1 mb-2">☕📖</div>
+                    <p class="text-muted mb-3">Your cart is empty. Browse our menu & library to pick something cozy!</p>
+                    <a href="{{ url_for('index') }}" class="btn btn-coffee px-4">Explore Menu & Books</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if cart_items %}
+    <div class="col-lg-4">
+        <div class="card p-4 shadow-sm cart-panel cart-options">
+            <h4 class="mb-3">Order Options</h4>
+            <form action="{{ url_for('checkout') }}" method="POST">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">How would you like your order?</label>
+                    <div class="form-check p-3 border rounded mb-2 cart-option" id="cardStayIn">
+                        <input class="form-check-input ms-1" type="radio" name="order_type" id="stayIn" value="Stay & Read in Café" checked onchange="toggleTableField()">
+                        <label class="form-check-label ms-2 fw-semibold w-100" for="stayIn" style="cursor: pointer;">
+                            📖 Stay & Read in Café
+                            <div class="text-muted small fw-normal">Enjoy coffee & read right here in our lounge</div>
+                        </label>
+                    </div>
+                    <div class="form-check p-3 border rounded cart-option" id="cardTakeaway">
+                        <input class="form-check-input ms-1" type="radio" name="order_type" id="takeaway" value="Takeaway" onchange="toggleTableField()">
+                        <label class="form-check-label ms-2 fw-semibold w-100" for="takeaway" style="cursor: pointer;">
+                            🛍️ Takeaway (To Go)
+                            <div class="text-muted small fw-normal">Take your drinks, desserts & books home</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mb-3" id="tableSelectBlock">
+                    <label class="form-label fw-semibold">Choose a Reading Table</label>
+                    <select name="table_number" class="form-select cart-select">
+                        <option value="Any free table">Any free cozy spot</option>
+                        {% for n in range(1, 11) %}
+                        <option value="Table #{{ n }}">Table #{{ n }} (Library Zone)</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center border-top pt-3 mb-3">
+                    <span class="fs-5">Total:</span>
+                    <span class="fs-4 fw-bold text-success">${{ "%.2f"|format(total) }}</span>
+                </div>
+
+                {% if current_user.is_authenticated %}
+                    <button type="submit" class="btn btn-coffee w-100 py-2 fw-semibold">Confirm Order</button>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn-warning w-100 py-2 fw-semibold">Sign in to Complete Order</a>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function toggleTableField() {
+    const isStayIn = document.getElementById('stayIn').checked;
+    document.getElementById('tableSelectBlock').style.display = isStayIn ? 'block' : 'none';
+    document.getElementById('cardStayIn').classList.toggle('border-dark', isStayIn);
+    document.getElementById('cardTakeaway').classList.toggle('border-dark', !isStayIn);
+}
+toggleTableField();
+</script>
+{% endblock %}

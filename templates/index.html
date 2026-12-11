@@ -1,0 +1,214 @@
+
+{% extends 'base.html' %}
+
+{% block title %}The Bookworm Café — A Place to Read & Stay{% endblock %}
+
+{% block content %}
+
+<section class="home-hero">
+    <div class="home-hero-content">
+        <span class="home-eyebrow">A LIBRARY · A CAFÉ · A LITTLE ESCAPE</span>
+
+        <h1>
+            Where stories meet<br>
+            <em>the scent of coffee.</em>
+        </h1>
+
+        <p>
+            Find a book worth getting lost in.
+            Discover your favourite coffee.
+            And stay a little longer.
+        </p>
+
+       <div class="home-hero-actions">
+    <a href="{{ url_for('library') }}" class="home-button home-button-gold">
+        Explore the Library
+    </a>
+
+    <a href="{{ url_for('cafe') }}" class="home-button home-button-outline">
+        Discover the Café
+    </a>
+</div>
+
+        <div class="home-hero-note">
+            EST. 2026 &nbsp; · &nbsp; READ SLOWLY, LIVE FULLY
+        </div>
+    </div>
+
+    <div class="home-hero-decoration" aria-hidden="true">
+    <span class="decoration-text">READ<br>SIP<br>REPEAT</span>
+</div>
+</section>
+
+
+<section class="home-intro">
+    <div>
+        <span class="home-eyebrow">TWO WORLDS, ONE PLACE</span>
+        <h2>A space for the curious.</h2>
+    </div>
+
+    <p>
+        Whether you're searching for your next favourite story
+        or a quiet afternoon with coffee, there's a place for you here.
+    </p>
+</section>
+
+
+<section class="home-worlds">
+
+    <a href="{{ url_for('library') }}"
+       class="home-world-card home-library">
+            <div class="home-world-top">
+                <span>01 / THE LIBRARY</span>
+            </div>
+
+        <div class="home-world-content">
+            <span class="home-world-kicker">FOR THE LOVE OF STORIES</span>
+            <h3>Between<br>the pages.</h3>
+            <p>
+                Discover books to buy, borrow for 21 days,
+                or enjoy in the quiet of our café.
+            </p>
+            <span class="home-world-link">Explore the Library ↗</span>
+        </div>
+    </a>
+
+
+    <a href="{{ url_for('cafe') }}"
+       class="home-world-card home-cafe">
+        <div class="home-world-top">
+            <span>02 / THE CAFÉ</span>
+            <span>☕</span>
+        </div>
+
+        <div class="home-world-content">
+            <span class="home-world-kicker">A MOMENT TO YOURSELF</span>
+            <h3>Stay for<br>another cup.</h3>
+            <p>
+                Carefully made coffee, delicate pastries
+                and little moments worth slowing down for.
+            </p>
+            <span class="home-world-link">Explore the Café ↗</span>
+        </div>
+    </a>
+
+</section>
+
+
+<section class="home-catalog">
+    <div class="home-section-heading">
+        <div>
+            <span class="home-eyebrow">A LITTLE SOMETHING FOR YOU</span>
+            <h2>From our collection.</h2>
+        </div>
+
+        <span class="home-section-caption">BOOKS · COFFEE · SWEET THINGS</span>
+    </div>
+
+    <form action="{{ url_for('index') }}"
+          method="GET"
+          class="home-search">
+
+        {% if active_category %}
+            <input type="hidden" name="category"
+                   value="{{ active_category }}">
+        {% endif %}
+
+        <input type="text"
+               name="q"
+               placeholder="Search our collection..."
+               value="{{ search_query or '' }}">
+
+        <button type="submit">Search ↗</button>
+    </form>
+
+
+    <div class="home-filters">
+        <a href="{{ url_for('index', q=search_query) }}"
+           class="{% if not active_category %}active{% endif %}">
+            All items
+        </a>
+
+        <a href="{{ url_for('index', category='Books', q=search_query) }}"
+           class="{% if active_category == 'Books' %}active{% endif %}">
+            Books
+        </a>
+
+        <a href="{{ url_for('index', category='Drinks', q=search_query) }}"
+           class="{% if active_category == 'Drinks' %}active{% endif %}">
+            Drinks
+        </a>
+
+        <a href="{{ url_for('index', category='Desserts', q=search_query) }}"
+           class="{% if active_category == 'Desserts' %}active{% endif %}">
+            Desserts
+        </a>
+    </div>
+
+
+    {% if products %}
+
+    <div class="home-product-grid">
+        {% for item in products %}
+
+        <article class="home-product-card">
+
+            <div class="home-product-image">
+    {% if item.image_file %}
+        {% if item.image_file.startswith('http') %}
+            <img src="{{ item.image_file }}" alt="{{ item.title }}">
+        {% elif item.image_file.startswith('uploads/') %}
+            <img src="{{ url_for('static', filename=item.image_file) }}" alt="{{ item.title }}">
+        {% else %}
+            <img src="{{ url_for('static', filename='uploads/' + item.image_file) }}" alt="{{ item.title }}">
+        {% endif %}
+    {% else %}
+        <div class="home-product-placeholder">
+            {% if item.category == 'Drinks' %}☕
+            {% elif item.category == 'Desserts' %}✧
+            {% else %}✳{% endif %}
+        </div>
+    {% endif %}
+</div>
+
+            <div class="home-product-info">
+                <span class="home-product-category">
+                    {{ item.category }}
+                </span>
+
+                <h3>{{ item.title }}</h3>
+
+                <p>{{ item.description }}</p>
+
+                <div class="home-product-bottom">
+                    <span class="home-product-price">
+                        ${{ "%.2f"|format(item.price) }}
+                    </span>
+
+                    <form action="{{ url_for('add_to_cart', product_id=item.id) }}"
+                          method="POST">
+                        <button type="submit" class="home-add-button">
+                            Add to bag +
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </article>
+
+        {% endfor %}
+    </div>
+
+    {% else %}
+
+    <div class="home-empty">
+        <span>✳</span>
+        <h3>Nothing on these shelves just yet.</h3>
+        <p>Try another search or explore the full collection.</p>
+        <a href="{{ url_for('index') }}">Back to the collection ↗</a>
+    </div>
+
+    {% endif %}
+</section>
+
+{% endblock %}

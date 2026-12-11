@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+
+# Database
+instance/
+*.db
+
+# Secrets
+.env
+
+# IDE
+.idea/

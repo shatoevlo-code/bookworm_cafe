@@ -1,0 +1,55 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<section class="home-catalog">
+    <div class="home-section-heading">
+        <div>
+            <span class="home-eyebrow">A MOMENT OF COMFORT</span>
+            <h2>Discover the Café.</h2>
+        </div>
+        <span class="home-section-caption">COFFEE · TEA · DESSERTS</span>
+    </div>
+
+    <div class="home-product-grid">
+        {% for item in products %}
+        <article class="home-product-card">
+<div class="home-product-image">
+    {% if item.image_file %}
+        {% if item.image_file.startswith('http') %}
+            <img src="{{ item.image_file }}" alt="{{ item.title }}">
+        {% elif item.image_file.startswith('uploads/') %}
+            <img src="{{ url_for('static', filename=item.image_file) }}" alt="{{ item.title }}">
+        {% else %}
+            <img src="{{ url_for('static', filename='uploads/' + item.image_file) }}" alt="{{ item.title }}">
+        {% endif %}
+    {% else %}
+        <div class="home-product-placeholder">☕</div>
+    {% endif %}
+</div>
+            <div class="home-product-info">
+                <span class="home-product-category">{{ item.category }}</span>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.description }}</p>
+
+                <div class="home-product-bottom">
+                    <span class="home-product-price">${{ "%.2f"|format(item.price) }}</span>
+
+                    <form action="{{ url_for('add_to_cart', product_id=item.id) }}" method="POST">
+                        <button type="submit" class="home-add-button">
+                            ADD TO BAG +
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </article>
+        {% else %}
+        <div class="home-empty">
+            <span>☕</span>
+            <h3>Our café is waiting for you.</h3>
+            <p>There are no menu items here yet.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
